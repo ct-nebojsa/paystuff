@@ -27,6 +27,9 @@ export const PAYTYPES = [
     },
     {
         value: 'paymentpage', label: 'HPP (paymentpage.aspx)', msgVer2: true,
+        onSelect(vm) {
+            vm.template = 'nebo_paymentpage_v1'
+        },
     },
     {
         value: 'installment', label: 'CB2A Installments (installment.aspx)', msgVer2: false,
@@ -53,7 +56,7 @@ export const PAYTYPES = [
     {
         value: 'payssl', label: 'payssl (payssl.aspx)', msgVer2: true,
         onSelect(vm) {
-            vm.template = 'npesic_test'
+            vm.template = 'nebo_cards_v2'
             vm.syncPaysslCustomField1()
         },
     },

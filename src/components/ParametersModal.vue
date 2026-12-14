@@ -7,9 +7,12 @@
             <h3 style="color: #1e5582; text-align: center; margin-bottom: 10px;">Click on a desired parameter - it will
                 be added to Other parameters field</h3>
         </div>
-        <div>
-            <button class="simple-button" v-for="parameter in parameters"
-                @click="this.$emit('setparameter', parameter)">{{ parameter }}</button>
+        <div class="letter-group" v-for="group in groupedParameters" :key="group.letter">
+            <span class="letter-label">{{ group.letter }}</span>
+            <div class="letter-buttons">
+                <button class="simple-button" v-for="parameter in group.items" :key="parameter"
+                    @click="this.$emit('setparameter', parameter)">{{ parameter }}</button>
+            </div>
         </div>
         <hr style="margin: 10px 0 10px 0; opacity: .2;">
         <div>
@@ -42,7 +45,17 @@ export default {
             googlepayparams: 'PayType=GooglePay&GooglePayMethod=TOKENIZED_CARD&TOKENIZED_CARD=yes&ECI=05&TokenECIOriginal=05&ccFraud=ignore&CCExpiry=202801&vbv=no&CCNr=4300029510000001&RTF=C&CAVV=kAMACEJBakKSOSzNLnxNiZeBQnf+&CCBrand=VISA',
         }
     },
-    emits: ['close']
+    computed: {
+        groupedParameters() {
+            const groups = {}
+            for (const parameter of this.parameters) {
+                const letter = parameter[0].toUpperCase()
+                ;(groups[letter] ||= []).push(parameter)
+            }
+            return Object.keys(groups).sort().map(letter => ({ letter, items: groups[letter] }))
+        },
+    },
+    emits: ['close', 'setparameter']
 }
 </script>
 
@@ -63,6 +76,26 @@ export default {
     border-color: #1e5582;
     border-radius: 10px;
     z-index: 1000;
+}
+
+.letter-group {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 3px 0;
+    border-bottom: 1px solid rgba(30, 85, 130, 0.08);
+}
+
+.letter-label {
+    flex: 0 0 18px;
+    font-weight: 700;
+    font-size: 13px;
+    color: #1e5582;
+}
+
+.letter-buttons {
+    display: flex;
+    flex-wrap: wrap;
 }
 
 .simple-button {

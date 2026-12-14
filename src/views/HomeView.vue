@@ -404,10 +404,13 @@
                             <input type="text" class="field-input" v-model="template">
                         </p>
                         <div class="order-desc-buttons">
+                            <button type="button" class="btn-chip" @click="template = 'nebo_paymentpage_v1'">nebo_paymentpage_v1</button>
+                            <button type="button" class="btn-chip" @click="template = 'nebo_cards_v2'">nebo_cards_v2</button>
                             <button type="button" class="btn-chip" @click="template = 'ct_cards_v2'">ct_cards_v2</button>
                             <button type="button" class="btn-chip" @click="template = 'npesic_test'">npesic_test</button>
                             <button type="button" class="btn-chip" @click="template = 'ct_PaymentPageDropDown_v1'">ct_PaymentPageDropDown_v1</button>
-                            <button type="button" class="btn-chip" @click="template = 'ing_PaymentPageDropDown_v1'">ing_PaymentPageDropDown_v1</button>                            <button type="button" class="btn-chip" @click="template = 'ct_paymentpagelogos_v1'">ct_paymentpagelogos_v1</button>
+                            <button type="button" class="btn-chip" @click="template = 'ing_PaymentPageDropDown_v1'">ing_PaymentPageDropDown_v1</button>
+                            <button type="button" class="btn-chip" @click="template = 'ct_paymentpagelogos_v1'">ct_paymentpagelogos_v1</button>
                         </div>
                     </div>
                     <p class="field-row">
@@ -698,7 +701,7 @@ export default {
             threeDsData: '{"acsProtocolVersion":"2.2.0","authenticationValue":"kAMACEJBakKSOSzNLnxNiZeBQnf+","eci":"02","threeDSServerTransID":"a3dd2b66-6c06-423b-acd4-1cc19697a08f","dsTransID":"9e0e91c0-24e3-423c-a136-97023269d580","intermediateStatus":"Y","finalStatus":"Y"}',
             credentialOnFile: '{"type":{"recurring":{"recurringFrequency":30,"recurringStartDate":"2025-09-14","recurringExpiryDate":"2025-09-14"}},"initialPayment":true}',
             hmac_password: '',
-            template: '',
+            template: 'nebo_paymentpage_v1',
             cctemplate: '',
             hpppaytypes: '',
             isBillToCustomer: false,
